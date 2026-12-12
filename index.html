@@ -1,0 +1,334 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KineticASD — Demo</title>
+<style>
+:root{--navy:#17364a;--teal:#368b91;--pale:#e7f4f3;--ink:#20313b;--muted:#637680;--line:#dce5e9;--bg:#f4f7f8;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}header{background:var(--navy);color:white;padding:20px max(20px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{background:#d9eef0;color:var(--navy);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;font-size:23px;font-weight:800}.brand h1{font-size:22px;margin:0}.brand p{margin:2px 0 0;color:#d9e7ef;font-size:13px}.pill{border:1px solid #86b9bd;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}.shell{max-width:1200px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:22px}.sidebar,.panel,.stat{background:white;border:1px solid var(--line);border-radius:15px}.sidebar{padding:14px;height:max-content}.role{padding:10px;border-bottom:1px solid var(--line);margin-bottom:10px}.role label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}.role select{width:100%}.label{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--muted);padding:10px}.nav{border:0;background:transparent;color:var(--ink);width:100%;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer;font:inherit}.nav:hover,.nav.active{background:var(--pale);color:#216c72;font-weight:700}main{min-width:0}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:4px 0 18px;flex-wrap:wrap}.head h2{margin:0;font-size:26px}.head p{margin:5px 0 0;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f0d8a7;color:#795014;border-radius:11px;padding:12px 14px;font-size:13px;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{padding:17px}.stat .caption{font-size:12px;color:var(--muted)}.number{font-size:29px;font-weight:800;margin-top:4px}.hint,.sub{color:var(--muted);font-size:13px}.content{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:16px}.panel{padding:18px;margin-bottom:16px;min-width:0}.panel h3{margin:0 0 5px;font-size:16px}.sub{margin:0 0 14px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea,.role select{width:100%;border:1px solid #cbd8de;border-radius:8px;padding:10px;font:inherit;background:white;color:var(--ink)}textarea{resize:vertical;min-height:70px}.btn{border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--teal);color:white}.btn.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.btn.small{font-size:12px;padding:7px 10px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.filters input,.filters select{border:1px solid #cbd8de;border-radius:8px;padding:9px;font:inherit;background:white;min-width:145px;flex:1}.entry{position:relative;padding:0 0 19px 24px;border-left:2px solid #d5e7e8;margin-left:7px}.entry:last-child{border-left-color:transparent;padding-bottom:0}.entry:before{content:"";position:absolute;left:-7px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--teal);border:2px solid white;box-shadow:0 0 0 1px var(--teal)}.entry-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.tag{display:inline-block;background:var(--pale);color:#216c72;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}.date{font-size:11px;color:var(--muted)}.entry h4{margin:7px 0 3px;font-size:14px}.entry p{margin:3px 0;color:var(--muted);font-size:13px}.detail{color:var(--ink)}.bar-row{display:grid;grid-template-columns:minmax(85px,1fr) minmax(60px,2fr) minmax(28px,auto);gap:8px;align-items:center;margin:12px 0;font-size:12px}.bar{height:9px;background:#edf1f3;border-radius:99px;overflow:hidden}.bar span{height:100%;display:block;background:var(--teal);border-radius:99px}.empty{padding:20px;text-align:center;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase}.status{display:inline-block;border-radius:999px;padding:3px 8px;background:#fff2d8;color:#8a5a13;font-size:11px;font-weight:700}.status.ok{background:#e3f5e9;color:#226d3a}.table-wrap{overflow:auto}.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}.hidden{display:none!important}.notice.info{background:#e9f4fb;border-color:#b7d8ec;color:#1d4e6b}ul{padding-left:20px}@media(max-width:800px){.shell{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.role,.label{grid-column:1/-1}.content{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}@media(max-width:480px){.stats{grid-template-columns:1fr}.stats .stat:last-child{grid-column:auto}.head h2{font-size:22px}}
+</style></head><body>
+<header><div class="brand"><div class="logo">K</div><div><h1>KineticASD</h1><p>Connected care. Clearer insights.</p></div></div><div class="pill">SYNTHETIC DATA DEMO</div></header>
+<div class="shell"><aside class="sidebar"><div class="role"><label for="role">Preview portal</label><select id="role"><option value="therapist">Therapist portal</option><option value="parent">Parent / caregiver portal</option><option value="admin">Admin demo</option></select></div><div class="label">WORKSPACE</div><button class="nav active" data-page="overview">◫ &nbsp; Overview</button><button class="nav" data-page="logger" data-roles="parent">＋ &nbsp; ABC Quick-Logger</button><button class="nav" data-page="timeline">◷ &nbsp; Shared timeline</button><button class="nav" data-page="insights">▥ &nbsp; Insights &amp; reports</button><button class="nav" data-page="team" data-roles="therapist,admin">♧ &nbsp; Care team &amp; verification</button><button class="nav" data-page="audit" data-roles="therapist,admin">▤ &nbsp; Demo audit log</button></aside>
+<main><div class="head"><div><h2 id="page-title">Care overview</h2><p id="page-subtitle">A connected view of synthetic observations across settings.</p></div><button class="btn secondary" id="refresh">↻ Refresh data</button></div><div class="notice"><strong>Prototype safety notice:</strong> Educational demo only. Do not enter real patient information. Login, identity checks, and role restrictions are simulated—not security controls.</div><div class="notice info hidden" id="mode-banner" role="status"></div>
+<section id="overview-page"><div class="stats"><div class="stat"><div class="caption">DEMO OBSERVATIONS</div><div class="number" id="total-count">—</div><div class="hint">Synthetic records only</div></div><div class="stat"><div class="caption">SETTINGS REPRESENTED</div><div class="number" id="setting-count">—</div><div class="hint">Across sample records</div></div><div class="stat"><div class="caption">DISCIPLINES REPRESENTED</div><div class="number" id="discipline-count">—</div><div class="hint">Across sample records</div></div></div><div class="content"><div class="panel"><h3>Recent cross-setting observations</h3><p class="sub">A chronological view of fictional entries.</p><div id="overview-timeline"></div></div><div><div class="panel"><h3>Observations by setting</h3><p class="sub">Counts of recorded demo entries.</p><div id="setting-chart"></div></div><div class="panel"><h3>Observations over time</h3><p class="sub">Daily counts, not clinical outcomes.</p><div id="day-chart"></div></div></div></div></section>
+<section id="logger-page" class="hidden"><div class="panel"><h3>Record an observation</h3><p class="sub">ABC means antecedent, behavior, consequence. Describe what was observed without assuming a cause.</p><form id="observation-form"><div class="field"><label for="setting">Setting</label><select id="setting" required><option>Home</option><option>School</option><option>Speech therapy</option><option>Occupational therapy</option><option>Behavioral therapy</option><option>Community</option></select></div><div class="field"><label for="discipline">Discipline / observer</label><select id="discipline" required><option>Caregiver</option><option>Speech-language therapy</option><option>Occupational therapy</option><option>Behavioral therapy</option><option>School support</option></select></div><div class="field"><label for="antecedent">Antecedent — what happened before?</label><input id="antecedent" required maxlength="500" placeholder="e.g., Transition between activities"></div><div class="field"><label for="behavior">Behavior — what was observed?</label><input id="behavior" required maxlength="500" placeholder="Use observable, neutral wording"></div><div class="field"><label for="consequence">Consequence — what happened afterward?</label><input id="consequence" required maxlength="500" placeholder="e.g., A visual schedule was offered"></div><div class="field"><label for="context">Optional context</label><textarea id="context" maxlength="2000" placeholder="Relevant routine or environment context (synthetic data only)"></textarea></div><button class="btn" type="submit">Save synthetic observation</button> <span id="form-message" role="status" class="sub"></span></form></div></section>
+<section id="timeline-page" class="hidden"><div class="panel"><h3>Shared observation timeline</h3><p class="sub">Filter synthetic records by setting, discipline, or keyword.</p><div class="filters"><select id="filter-setting"><option value="">All settings</option></select><select id="filter-discipline"><option value="">All disciplines</option></select><input id="filter-search" placeholder="Search observations…"></div><div id="full-timeline"></div></div></section>
+<section id="insights-page" class="hidden"><div class="content"><div class="panel"><h3>By setting</h3><p class="sub">Number of records by setting.</p><div id="insight-setting"></div></div><div class="panel"><h3>By discipline</h3><p class="sub">Number of records by observer type.</p><div id="discipline-chart"></div></div></div><div class="panel"><h3>Daily observation counts</h3><p class="sub">Descriptive summary only. Counts do not establish causes or clinical improvement.</p><div id="insight-days"></div></div></section>
+<section id="team-page" class="hidden"><div class="panel"><h3>Therapist verification — simulated applications</h3><p class="sub">The demo does not contact licensing boards, check identities, or verify credentials.</p><div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Profession</th><th>Status</th><th>Review action</th></tr></thead><tbody id="applications"></tbody></table></div><p id="team-message" class="sub" role="status"></p></div><div class="panel"><h3>Verification checklist concept</h3><p class="sub">A real deployment would need documented procedures and official checks.</p><ul><li>Confirm identity and match it to the credential holder.</li><li>Check the applicable official licensing board or credentialing body.</li><li>Review relevant status and available disciplinary information.</li><li>Record reviewer, date, evidence source, and decision.</li><li>Set re-verification and expiry reminders.</li></ul></div></section>
+<section id="audit-page" class="hidden"><div class="panel"><h3>Demo audit events</h3><p class="sub">This is not a hardened or tamper-resistant audit system.</p><div class="table-wrap"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead><tbody id="audit-rows"></tbody></table></div></div><div class="panel"><h3>Illustrative permissions</h3><div id="permissions"></div></div></section>
+</main></div><div class="foot">KineticASD • HOSA concept prototype • SQLite-backed synthetic demo • Not for real PHI</div>
+<script>
+'use strict';
+const state = {
+  mode: 'server', // 'server' = FastAPI backend found; 'local' = browser-only demo (e.g. GitHub Pages)
+  role: 'therapist', page: 'overview',
+  observations: [], summary: null, apps: [], audit: [], permissions: {}
+};
+const titles = {
+  overview: ['Care overview', 'A connected view of synthetic observations across settings.'],
+  logger: ['ABC Quick-Logger', 'Record an observation for the demonstration repository.'],
+  timeline: ['Cross-setting timeline', 'Explore observations from different settings and disciplines.'],
+  insights: ['Insights and reports', 'Descriptive counts from synthetic demo records.'],
+  team: ['Care team & verification', 'Illustrative therapist verification workflow.'],
+  audit: ['Demo audit log', 'Sample events recorded by the demo backend.']
+};
+const $ = id => document.getElementById(id);
+
+/* ------------------------------------------------------------------
+   Browser-only demo backend. Mirrors the FastAPI endpoints so the site
+   still works when no server exists (GitHub Pages, opening the file
+   directly). Data lives in this browser's localStorage only.
+------------------------------------------------------------------- */
+const Local = (() => {
+  const KEY = 'kineticasd-demo-v2';
+  const SEED_OBS = [
+    ['2026-10-26T16:30:00+00:00', 'Home', 'Caregiver', 'Transition from play to homework', 'Needed additional transition support', 'Caregiver used a visual schedule', 'Fictional example; no clinical inference.', 'Demo caregiver'],
+    ['2026-10-27T14:00:00+00:00', 'Speech therapy', 'Speech-language therapy', 'Activity changed', 'Paused and looked to therapist for help', 'Therapist offered a visual choice', 'Fictional example; timeline demonstration.', 'Demo therapist'],
+    ['2026-10-28T15:15:00+00:00', 'Occupational therapy', 'Occupational therapy', 'Room became noisier', 'Requested a quieter area', 'Therapist supported a move to a quieter area', 'Fictional example; context is not a causal claim.', 'Demo therapist'],
+    ['2026-10-29T17:10:00+00:00', 'Home', 'Caregiver', 'Started evening routine', 'Completed one step independently', 'Caregiver acknowledged participation', 'Positive observation; fictional example.', 'Demo caregiver'],
+    ['2026-10-30T13:30:00+00:00', 'Behavioral therapy', 'Behavioral therapy', 'Presented a familiar activity', 'Engaged with the activity', 'Therapist recorded the observation', 'Fictional example for product demo.', 'Demo therapist'],
+    ['2026-10-31T11:00:00+00:00', 'School', 'School support', 'Classroom activity changed', 'Used a visual schedule to transition', 'Staff noted the strategy used', 'Fictional example; synthetic data only.', 'Demo school staff']
+  ];
+  const SEED_APPS = [
+    { id: 'DEMO-001', name: 'Jordan Taylor', profession: 'Speech-language therapist', jurisdiction: 'Pennsylvania', status: 'Pending review', note: 'Fictional application. Credentials have NOT been verified.' },
+    { id: 'DEMO-002', name: 'Morgan Lee', profession: 'Occupational therapist', jurisdiction: 'Pennsylvania', status: 'Approved (simulation)', note: 'Fictional application. Not a real credential check.' }
+  ];
+  const nowIso = () => new Date().toISOString().replace(/\.\d+Z$/, '+00:00');
+  let data = null;
+
+  function fresh() {
+    const d = { obsSeq: 0, auditSeq: 0, observations: [], audit: [], apps: SEED_APPS.map(a => ({ ...a })) };
+    SEED_OBS.forEach(r => d.observations.push({
+      id: ++d.obsSeq, observed_at: r[0], setting: r[1], discipline: r[2], antecedent: r[3], behavior: r[4],
+      consequence: r[5], context_notes: r[6], created_by: r[7], is_demo: 1
+    }));
+    d.audit.push({ id: ++d.auditSeq, event_at: nowIso(), actor_role: 'system', action: 'database_initialized', detail: 'Demo data initialized in this browser; synthetic records only.' });
+    return d;
+  }
+  function get() {
+    if (data) return data;
+    try { const raw = localStorage.getItem(KEY); if (raw) data = JSON.parse(raw); } catch { /* storage blocked or corrupt */ }
+    if (!data || !Array.isArray(data.observations) || !Array.isArray(data.apps) || !Array.isArray(data.audit)) data = fresh();
+    return data;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* keep working in memory */ } }
+  function logAudit(actor, action, detail) {
+    const d = get();
+    d.audit.push({ id: ++d.auditSeq, event_at: nowIso(), actor_role: actor, action, detail: String(detail).slice(0, 500) });
+  }
+  const group = (items, key) => {
+    const m = new Map();
+    items.forEach(o => m.set(key(o), (m.get(key(o)) || 0) + 1));
+    return [...m].map(([label, count]) => ({ label, count }));
+  };
+  const byCountThenLabel = (a, b) => b.count - a.count || a.label.localeCompare(b.label);
+
+  function http(status, detail) { const e = new Error(detail); e.status = status; return e; }
+
+  function request(path, options = {}) {
+    const method = (options.method || 'GET').toUpperCase();
+    const [p, qs] = path.split('?');
+    const q = new URLSearchParams(qs || '');
+    const d = get();
+
+    if (method === 'GET' && p === 'api/health') return { status: 'ok', mode: 'browser-only-demo', database: 'localStorage' };
+
+    if (method === 'GET' && p === 'api/observations') {
+      const setting = q.get('setting'), disc = q.get('discipline'), term = (q.get('search') || '').toLowerCase();
+      return d.observations
+        .filter(o => (!setting || o.setting === setting) && (!disc || o.discipline === disc) &&
+          (!term || [o.antecedent, o.behavior, o.consequence, o.context_notes].join('\n').toLowerCase().includes(term)))
+        .sort((a, b) => (a.observed_at < b.observed_at ? 1 : a.observed_at > b.observed_at ? -1 : b.id - a.id));
+    }
+    if (method === 'POST' && p === 'api/observations') {
+      let body = {};
+      try { body = JSON.parse(options.body || '{}'); } catch { throw http(422, 'Invalid JSON'); }
+      const lim = { setting: 80, discipline: 100, antecedent: 500, behavior: 500, consequence: 500 };
+      const o = {};
+      for (const [k, max] of Object.entries(lim)) {
+        const v = String(body[k] ?? '').trim();
+        if (!v) throw http(422, `${k} is required`);
+        if (v.length > max) throw http(422, `${k} must be at most ${max} characters`);
+        o[k] = v;
+      }
+      o.context_notes = String(body.context_notes ?? '').trim();
+      if (o.context_notes.length > 2000) throw http(422, 'context_notes must be at most 2000 characters');
+      o.created_by = String(body.created_by || 'Demo caregiver').trim().slice(0, 100);
+      Object.assign(o, { id: ++d.obsSeq, observed_at: nowIso(), is_demo: 1 });
+      d.observations.push(o);
+      logAudit('demo-user', 'observation_created', `Created synthetic observation ID ${o.id}`);
+      save();
+      return o;
+    }
+    if (method === 'GET' && p === 'api/summary') {
+      return {
+        total_observations: d.observations.length,
+        by_setting: group(d.observations, o => o.setting).sort(byCountThenLabel),
+        by_discipline: group(d.observations, o => o.discipline).sort(byCountThenLabel),
+        by_day: group(d.observations, o => o.observed_at.slice(0, 10)).sort((a, b) => a.label.localeCompare(b.label))
+      };
+    }
+    if (method === 'GET' && p === 'api/audit') {
+      const n = Math.min(100, Math.max(1, parseInt(q.get('limit') || '20', 10) || 20));
+      return [...d.audit].sort((a, b) => b.id - a.id).slice(0, n);
+    }
+    if (method === 'GET' && p === 'api/demo-permissions') {
+      return {
+        notice: 'Illustrative permissions only; authentication is not implemented.',
+        parent: ['create synthetic observations', 'view demo observations'],
+        therapist: ['view and filter demo observations', 'view summaries', 'view demo audit'],
+        admin: ['review simulated therapist applications']
+      };
+    }
+    if (method === 'GET' && p === 'api/therapist-applications') return d.apps.map(a => ({ ...a }));
+    const m = p.match(/^api\/therapist-applications\/([^/]+)\/decision$/);
+    if (method === 'POST' && m) {
+      const id = decodeURIComponent(m[1]), decision = q.get('decision');
+      if (!['approve', 'reject'].includes(decision)) throw http(422, 'decision must be approve or reject');
+      const app = d.apps.find(a => a.id === id);
+      if (!app) throw http(404, 'Demo application not found');
+      app.status = decision === 'approve' ? 'Approved (simulation)' : 'Rejected (simulation)';
+      logAudit('demo-admin', `therapist_application_${decision}`, `Simulated decision for ${id}`);
+      save();
+      return { application_id: id, decision, status: app.status, simulation_only: true, warning: 'This does not verify a real therapist or grant secure access.' };
+    }
+    throw http(404, 'Not found');
+  }
+  return { request };
+})();
+
+/* ------------------------------ helpers ------------------------------ */
+// Relative paths (no leading slash) so the app also works under a sub-path
+// such as https://user.github.io/KineticASD/.
+async function api(path, options = {}) {
+  if (state.mode === 'local') return Local.request(path, options);
+  const headers = { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) };
+  const r = await fetch(path, { ...options, headers });
+  if (!r.ok) {
+    let msg = `Request failed (${r.status})`;
+    try {
+      const d = await r.json();
+      if (typeof d.detail === 'string') msg = d.detail;
+      else if (Array.isArray(d.detail)) msg = d.detail.map(x => `${(x.loc || []).slice(1).join('.') || 'input'}: ${x.msg}`).join('; ');
+    } catch { /* non-JSON error body */ }
+    throw new Error(msg);
+  }
+  return r.json();
+}
+async function detectMode() {
+  try {
+    const r = await fetch('api/health', { cache: 'no-store' });
+    if (r.ok) { const j = await r.json(); if (j && j.status === 'ok') return 'server'; }
+  } catch { /* no server reachable */ }
+  return 'local';
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function dateLabel(s) {
+  const d = new Date(s);
+  return isNaN(d) ? esc(s) : d.toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+
+/* ------------------------------ rendering ------------------------------ */
+function entry(o) {
+  return `<article class="entry"><div class="entry-top"><span class="tag">${esc(o.setting)} · ${esc(o.discipline)}</span><span class="date">${dateLabel(o.observed_at)}</span></div>
+<h4>${esc(o.behavior)}</h4>
+<p><strong>Before:</strong> <span class="detail">${esc(o.antecedent)}</span></p>
+<p><strong>After:</strong> <span class="detail">${esc(o.consequence)}</span></p>
+${o.context_notes ? `<p><strong>Context:</strong> ${esc(o.context_notes)}</p>` : ''}
+<p class="date">Created by ${esc(o.created_by)} · Synthetic record</p></article>`;
+}
+function timeline(id, items) {
+  $(id).innerHTML = items.length ? items.map(entry).join('') : '<div class="empty">No observations match these filters.</div>';
+}
+function bars(id, items) {
+  const max = Math.max(1, ...items.map(x => x.count));
+  $(id).innerHTML = items.length
+    ? items.map(x => `<div class="bar-row"><span>${esc(x.label)}</span><div class="bar"><span style="width:${Math.max(3, x.count / max * 100)}%"></span></div><strong>${x.count}</strong></div>`).join('')
+    : '<p class="sub">No data yet.</p>';
+}
+function fillSelect(id, items) {
+  const el = $(id), old = el.value;
+  el.innerHTML = '<option value="">All ' + (id === 'filter-setting' ? 'settings' : 'disciplines') + '</option>';
+  items.forEach(x => { const o = document.createElement('option'); o.value = x; o.textContent = x; el.appendChild(o); });
+  if (items.includes(old)) el.value = old;
+}
+function filters() {
+  fillSelect('filter-setting', [...new Set(state.observations.map(o => o.setting))].sort());
+  fillSelect('filter-discipline', [...new Set(state.observations.map(o => o.discipline))].sort());
+}
+function applyFilters() {
+  const setting = $('filter-setting').value, disc = $('filter-discipline').value, q = $('filter-search').value.toLowerCase();
+  timeline('full-timeline', state.observations.filter(o =>
+    (!setting || o.setting === setting) && (!disc || o.discipline === disc) &&
+    (!q || [o.antecedent, o.behavior, o.consequence, o.context_notes, o.setting, o.discipline].join(' ').toLowerCase().includes(q))));
+}
+function renderApps() {
+  $('applications').innerHTML = state.apps.map(a => `<tr>
+<td><strong>${esc(a.name)}</strong><br><span class="date">${esc(a.id)} · ${esc(a.jurisdiction)}</span><br><span class="date">${esc(a.note)}</span></td>
+<td>${esc(a.profession)}</td>
+<td><span class="status ${/^approved/i.test(a.status) ? 'ok' : ''}">${esc(a.status)}</span></td>
+<td><button type="button" class="btn small secondary" data-id="${esc(a.id)}" data-decision="approve">Simulate approve</button>
+<button type="button" class="btn small secondary" data-id="${esc(a.id)}" data-decision="reject">Simulate reject</button></td></tr>`).join('');
+}
+function renderAudit() {
+  $('audit-rows').innerHTML = state.audit.map(a => `<tr><td>${dateLabel(a.event_at)}</td><td>${esc(a.actor_role)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('');
+  $('permissions').innerHTML = Object.entries(state.permissions)
+    .map(([r, items]) => `<p><strong>${esc(r)}:</strong> ${Array.isArray(items) ? items.map(esc).join(', ') : esc(items)}</p>`).join('');
+}
+function render() {
+  const s = state.summary;
+  if (!s) return;
+  $('total-count').textContent = s.total_observations;
+  $('setting-count').textContent = s.by_setting.length;
+  $('discipline-count').textContent = s.by_discipline.length;
+  timeline('overview-timeline', state.observations.slice(0, 4));
+  bars('setting-chart', s.by_setting); bars('day-chart', s.by_day);
+  bars('insight-setting', s.by_setting); bars('discipline-chart', s.by_discipline); bars('insight-days', s.by_day);
+  filters(); applyFilters(); renderApps(); renderAudit(); applyRole();
+}
+
+/* ------------------------------ navigation ------------------------------ */
+function navigate(p) {
+  state.page = p;
+  document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+  $(`${p}-page`).classList.remove('hidden');
+  document.querySelectorAll('.nav').forEach(b => {
+    const on = b.dataset.page === p;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  $('page-title').textContent = titles[p][0];
+  $('page-subtitle').textContent = titles[p][1];
+}
+function applyRole() {
+  document.querySelectorAll('.nav').forEach(b => {
+    const roles = b.dataset.roles;
+    b.classList.toggle('hidden', !!roles && !roles.split(',').includes(state.role));
+  });
+  // Bounce off any page the current role cannot see.
+  const current = document.querySelector(`.nav[data-page="${state.page}"]`);
+  if (current && current.classList.contains('hidden')) navigate('overview');
+}
+
+/* ------------------------------ data loading / actions ------------------------------ */
+async function load() {
+  const [obs, sum, apps, audit, perms] = await Promise.all([
+    api('api/observations'), api('api/summary'), api('api/therapist-applications'),
+    api('api/audit'), api('api/demo-permissions')
+  ]);
+  Object.assign(state, { observations: obs, summary: sum, apps, audit, permissions: perms });
+  render();
+}
+async function decide(id, decision) {
+  const msg = $('team-message');
+  try {
+    await api(`api/therapist-applications/${encodeURIComponent(id)}/decision?decision=${encodeURIComponent(decision)}`, { method: 'POST' });
+    [state.apps, state.audit] = await Promise.all([api('api/therapist-applications'), api('api/audit')]);
+    renderApps(); renderAudit();
+    msg.textContent = `Demo only: ${id} ${decision} decision recorded. No credentials were verified.`;
+  } catch (e) { msg.textContent = e.message; }
+}
+function showLoadError(e) {
+  document.querySelector('main').insertAdjacentHTML('afterbegin',
+    `<div class="notice">Could not load demo data: ${esc(e.message)}. If you are running the server locally, check its terminal.</div>`);
+}
+
+/* ------------------------------ wiring ------------------------------ */
+document.querySelectorAll('.nav').forEach(b => b.addEventListener('click', () => navigate(b.dataset.page)));
+$('role').addEventListener('change', e => { state.role = e.target.value; navigate('overview'); applyRole(); });
+['filter-setting', 'filter-discipline'].forEach(id => $(id).addEventListener('change', applyFilters));
+$('filter-search').addEventListener('input', applyFilters);
+$('refresh').addEventListener('click', () => load().catch(showLoadError));
+$('applications').addEventListener('click', e => {
+  const b = e.target.closest('button[data-decision]');
+  if (b) decide(b.dataset.id, b.dataset.decision);
+});
+$('observation-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('form-message'), btn = e.target.querySelector('button[type="submit"]');
+  const p = {
+    setting: $('setting').value, discipline: $('discipline').value,
+    antecedent: $('antecedent').value.trim(), behavior: $('behavior').value.trim(),
+    consequence: $('consequence').value.trim(), context_notes: $('context').value.trim(),
+    created_by: 'Demo caregiver'
+  };
+  if (!p.antecedent || !p.behavior || !p.consequence) { msg.textContent = 'Please fill in antecedent, behavior, and consequence.'; return; }
+  btn.disabled = true;
+  try {
+    await api('api/observations', { method: 'POST', body: JSON.stringify(p) });
+    msg.textContent = state.mode === 'local' ? 'Saved in this browser (demo mode).' : 'Saved to local demo database.';
+    e.target.reset();
+    await load();
+    navigate('timeline');
+  } catch (err) { msg.textContent = err.message; }
+  finally { btn.disabled = false; }
+});
+
+applyRole();
+(async () => {
+  state.mode = await detectMode();
+  if (state.mode === 'local') {
+    const b = $('mode-banner');
+    b.textContent = 'Browser-only demo mode: no server was found, so the records you add are stored in this browser only (not shared, not sent anywhere). Run the FastAPI server for the SQLite-backed version.';
+    b.classList.remove('hidden');
+  }
+  try { await load(); } catch (e) { showLoadError(e); }
+})();
+</script></body></html>
